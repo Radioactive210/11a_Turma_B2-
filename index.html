@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Futuro Começa Aqui – Marracuene Digital</title>
+  <style>
+    :root {
+      --primary: #0b0c10;
+      --secondary: #1f2833;
+      --accent: #66fcf1;
+      --accent-light: #45a29e;
+      --text: #c5c6c7;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--primary);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--secondary) 0%, #0b0c10 100%);
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%2345a29e" opacity="0.1"/></svg>');
+      background-size: cover;
+    }
+    
+    h1 {
+      color: var(--accent);
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+      position: relative;
+    }
+    
+    h2 {
+      color: var(--accent-light);
+      margin-bottom: 25px;
+      font-size: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: var(--accent);
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--accent-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-light {
+      background-color: rgba(31, 40, 51, 0.4);
+    }
+    
+    .alunos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px 0;
+    }
+    
+    .aluno-card {
+      background: var(--secondary);
+      padding: 20px;
+      border-radius: 10px;
+      width: 200px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(102, 252, 241, 0.1);
+    }
+    
+    .aluno-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      border-color: var(--accent-light);
+    }
+    
+    .aluno-card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    blockquote {
+      font-style: italic;
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(31, 40, 51, 0.6);
+      border-left: 5px solid var(--accent);
+      position: relative;
+    }
+    
+    blockquote::before {
+    content: """;
+    font-size: 5rem;
+    color: var(--accent-light);
+    opacity: 0.2;
+    position: absolute;
+    top: -20px;
+    left: 10px;
+}
+
+    .skills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .skill {
+      background: var(--secondary);
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--accent-light);
+    }
+    
+    footer {
+      background-color: var(--secondary);
+      padding: 30px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(102, 252, 241, 0.2);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .tech-card {
+      background: var(--secondary);
+      padding: 30px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(102, 252, 241, 0.1);
+    }
+    
+    .tech-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border-color: var(--accent-light);
+    }
+    
+    .tech-card h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+    
+    .tech-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--accent-light);
+    }
+        /* NOVOS ESTILOS PARA OS CRÉDITOS */
+    .creditos-section {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, rgba(31, 40, 51, 0.7) 0%, rgba(11, 12, 16, 0.8) 100%);
+      border-radius: 15px;
+      margin: 40px 20px;
+      border: 1px solid rgba(102, 252, 241, 0.2);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .creditos-section h3 {
+      color: var(--accent);
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+    }
+    
+    .credito-item {
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(31, 40, 51, 0.4);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent-light);
+    }
+    
+    .credito-item strong {
+      color: var(--accent-light);
+    }
+    
+    .destaque {
+      background: rgba(102, 252, 241, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      border: 1px solid var(--accent-light);
+    }
+    
+    footer {
+      background-color: var(--secondary);
+      padding: 30px 20px;
+      text-align: center;
+      border-top: 2px solid rgba(102, 252, 241, 0.3);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+    
+    .footer-info {
+      margin: 10px 0;
+      color: var(--text);
+    }
+    
+    .creditos-footer {
+      font-size: 0.9rem;
+      color: var(--accent-light);
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(102, 252, 241, 0.1);
+    }
+    
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+      }
+      
+      section {
+        padding: 50px 20px;
+      }
+      
+      .aluno-card {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>O Futuro Começa Aqui</h1>
+  <p class="subtitle">Escola Comunitária Sagrada Família – Marracuene</p>
+  <p>Estudantes da 11ª Classe explorando o mundo da tecnologia</p>
+</header>
+
+<section>
+  <h2>Sobre Nós</h2>
+<p>Somos 7 estudantes da 11ª classe com uma visão: explorar a tecnologia para construir o futuro digital de Marracuene. Juntos, estamos aprendendo HTML, CSS e desenvolvimento web para criar soluções inovadoras para nossa comunidade.</p>
+<p><p>Este projeto representa nosso primeiro contato com desenvolvimento web e demonstra nosso compromisso em aprender tecnologias que podem transformar nossa comunidade.</p></p>  
+  <div class="alunos">
+    <div class="aluno-card">
+      <h3>Armando Micas n°05</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+    <div class="aluno-card">
+      <h3>Bibiana Benildo Give n°06</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+    <div class="aluno-card">
+      <h3>Charsia Arcênio Moiane n°07</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+    <div class="aluno-card">
+      <h3>Felismina Messias Mabutana n°18</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+    <div class="aluno-card">
+      <h3>Virgínia Isac Mata n°47</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+    <div class="aluno-card">
+      <h3>Shery Lima Mbaia n°43</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+    <div class="aluno-card">
+      <h3>Yanna Tonela n°49</h3>
+      <p>Estudante - Turma B2</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEÇÃO SIMPLIFICADA - O QUE APRENDEMOS -->
+<section class="section-light">
+  <h2>O Que Aprendemos</h2>
+  <p>Neste projeto, aprendemos os fundamentos do HTML e CSS, compreendendo como criar e estilizar páginas web desde o básico.</p>
+  
+  <div class="skills">
+    <div class="skill">Estrutura HTML</div>
+    <div class="skill">Tags Semânticas</div>
+    <div class="skill">Estilização CSS</div>
+    <div class="skill">Layout Básico</div>
+  </div>
+</section>
+
+<!-- SEÇÃO SIMPLIFICADA - COMPETÊNCIAS -->
+<section>
+  <h2>O Que Desenvolvemos</h2>
+  <p>Além do conhecimento técnico, este trabalho nos ajudou a desenvolver:</p>
+  
+  <div class="skills">
+    <div class="skill">Colaboração</div>
+    <div class="skill">Criatividade</div>
+    <div class="skill">Organização</div>
+    <div class="skill">Persistência</div>
+  </div>
+</section>
+
+<section class="section-light">
+  <h2>Mensagem ao Futuro</h2>
+  <blockquote>“O código é a nova escrita da humanidade — e nós acabámos de aprender a nossa primeira palavra. Em Marracuene, estamos escrevendo o próximo capítulo do nosso futuro digital, linha por linha, tag por tag.”</blockquote>
+</section>
+
+<!-- NO FINAL DO BODY, ANTES DO FOOTER -->
+<!-- SEÇÃO DE CRÉDITOS (OPÇÃO 3 MELHORADA) -->
+  <section class="creditos-section">
+    <h3>🎓 Sobre Este Projeto Académico</h3>
+    
+    <div class="credito-item">
+      <strong>Ideias e Conteúdo:</strong> 100% desenvolvido pelos estudantes da 11ª B2
+    </div>
+    
+    <div class="credito-item">
+      <strong>Estilização Visual:</strong> Com orientação técnica especializada em CSS
+    </div>
+    
+    <div class="credito-item">
+      <strong>Orientador:</strong> Professor Amilton - Disciplina de TIC's
+    </div>
+    
+    <div class="destaque">
+      <p>💡 <strong>Nota dos Estudantes:</strong> Este projeto representa nossa primeira experiência com desenvolvimento web, onde as ideias e conceitos foram totalmente criados por nossa equipe, buscando apoio técnico para aprimorar a apresentação visual.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER (OPÇÃO 1 MELHORADA) -->
+  <footer>
+    <div class="logo">Marracuene Digital</div>
+    
+    <div class="footer-info">
+      <p>Trabalho de TIC's – 11ª Classe B2 – Escola Comunitária Sagrada Família © 2025</p>
+    </div>
+    
+    <div class="creditos-footer">
+      <p> Conteúdo desenvolvido pelos estudantes | Estilização com apoio técnico especializado</p>
+    </div>
+  </footer>
+
+</body>
+</html>
